@@ -14,17 +14,17 @@ services:
       - data_mariadb:/var/lib/mysql
 
 
-  nginx:
-    restart: always
-    build:
-      context: ./requirements/nginx
-      dockerfile: Dockerfile
-    ports:
-      - '443:443'
-    networks:
-      - docker-network
-    volumes:
-      - data_wordpress:/var/www/html
+  # nginx:
+  #   restart: always
+  #   build:
+  #     context: ./requirements/nginx
+  #     dockerfile: Dockerfile
+  #   ports:
+  #     - '443:443'
+  #   networks:
+  #     - docker-network
+  #   volumes:
+  #     - data_wordpress:/var/www/html
 
   wordpress:
     restart: always

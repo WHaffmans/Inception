@@ -4,4 +4,3 @@ RUN apk add --no-cache \
 	nginx \
 	rm -rf /var/cache/apk/*
 
-COPY 
