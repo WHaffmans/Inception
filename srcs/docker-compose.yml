@@ -1,18 +1,5 @@
 version: '3.8'
 
-env_file:
-  - .env
-
-secrets:
-  mariadb_root_password:
-    file: ./secrets/db_root_password
-  mariadb_user_password:
-    file: ./secrets/db_password
-  wordpress_admin_password:
-    file: ./requirements/wordpress/.env
-  wordpress_user_password:
-    file: ./requirements/wordpress/.env
-
 services:
   mariadb:
     restart: always
