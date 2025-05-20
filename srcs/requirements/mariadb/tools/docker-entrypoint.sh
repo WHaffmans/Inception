@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 set -e
 
 # If the first argument is 'mysqld', then start MariaDB

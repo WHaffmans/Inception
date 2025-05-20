@@ -2,6 +2,7 @@ version: '3.8'
 
 services:
   mariadb:
+    container_name: mariadb
     restart: always
     build:
       context: ./requirements/mariadb
@@ -26,19 +27,19 @@ services:
   #   volumes:
   #     - data_wordpress:/var/www/html
 
-  wordpress:
-    restart: always
-    build:
-      context: ./requirements/wordpress
-      dockerfile: Dockerfile
-    depends_on:
-      - mariadb
-    ports:
-      - '9000:9000'
-    networks:
-      - docker-network
-    volumes:
-      - data_wordpress:/var/www/html
+  # wordpress:
+  #   restart: always
+  #   build:
+  #     context: ./requirements/wordpress
+  #     dockerfile: Dockerfile
+  #   depends_on:
+  #     - mariadb
+  #   ports:
+  #     - '9000:9000'
+  #   networks:
+  #     - docker-network
+  #   volumes:
+  #     - data_wordpress:/var/www/html
 
 
 networks:

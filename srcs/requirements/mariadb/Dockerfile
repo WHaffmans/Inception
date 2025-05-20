@@ -28,22 +28,22 @@ RUN mkdir -p /var/run/mysqld && \
 COPY ./tools/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 COPY ./conf/my.cnf /etc/my.cnf
 # COPY ./init.sql /usr/local/bin/init.sql
-RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 
 # Expose the MySQL port
 EXPOSE 3306
 
 # Set the user and group to run the container
-USER mariadb:mariadb
 
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 # Set the working directory
 WORKDIR /var/lib/mysql
 
 # Set the entrypoint script to be executed when the container starts
 # The entrypoint script will initialize the database and start the server
+USER mariadb
 
 ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 
 # Start the MariaDB server
-CMD ["mysqld"]
+CMD ["mysqld", "--datadir=/var/lib/mysql", "--user=mariadb"]
 
