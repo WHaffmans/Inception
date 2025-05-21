@@ -6,7 +6,7 @@ if [ "$1" = 'mysqld' ]; then
 	# Initialize the database if it doesn't exist
 	if [ ! -d "/var/lib/mysql/mysql" ]; then
 		echo "Initializing database..."
-		mysql_install_db --user=mysql --datadir=/var/lib/mysql --rpm
+		mysql_install_db --user=mariadb --datadir=/var/lib/mysql --rpm
 		echo "Database initialized."
 
 		# Start MariaDB temporarily to set up initial configuration

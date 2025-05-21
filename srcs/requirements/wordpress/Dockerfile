@@ -14,7 +14,7 @@ RUN apk add --no-cache \
     php83-gd \
     php83-session \
     mariadb-client \
-    curl \
+    curl &&\
     rm -rf /var/cache/apk/*
 
 # Add a new user and group
@@ -34,9 +34,11 @@ RUN echo "memory_limit = 512M" >> /etc/php83/php.ini
 # Copy and set permissions for the install script
 COPY ./tools/install.sh /usr/local/bin/install.sh
 RUN chmod +x /usr/local/bin/install.sh
-RUN /usr/local/bin/install.sh
+
 
 # Switch to the new user
-USER wordpress
+
+
+ENTRYPOINT ["/usr/local/bin/install.sh"]
 
 CMD ["php-fpm83", "-F"]

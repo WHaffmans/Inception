@@ -1,9 +1,12 @@
-#!bin/sh
+#!/bin/sh
 
 # This script is used to install WordPress and configure it with a MariaDB database.
 # It checks for the presence of a database and user, creates them if they don't exist,
 # and sets up the WordPress configuration file with the database connection details.
+echo "Installing WordPress..."
+sleep 10
 
+# Check if the database exists
 wp core download --allow-root --path=/var/www/html
 wp config create --allow-root \
 	--dbname=$MYSQL_DATABASE \
@@ -29,3 +32,6 @@ wp theme install --allow-root \
 	--activate \
 	--path=/var/www/html
 
+echo "WordPress installation completed."
+
+exec "$@"
