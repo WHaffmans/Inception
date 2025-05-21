@@ -20,17 +20,21 @@ services:
       - data_mariadb:/var/lib/mysql
 
 
-  # nginx:
-  #   restart: always
-  #   build:
-  #     context: ./requirements/nginx
-  #     dockerfile: Dockerfile
-  #   ports:
-  #     - '443:443'
-  #   networks:
-  #     - docker-network
-  #   volumes:
-  #     - data_wordpress:/var/www/html
+  nginx:
+    restart: always
+    container_name: nginx
+    build:
+      context: ./requirements/nginx
+      dockerfile: Dockerfile
+    depends_on:
+      - wordpress
+    ports:
+      - '443:443'
+      - '80:80'
+    networks:
+      - docker-network
+    volumes:
+      - data_wordpress:/var/www/html
 
   wordpress:
     container_name: wordpress
@@ -46,8 +50,7 @@ services:
       - MYSQL_DATABASE=wordpress
       - MYSQL_USER=wordpress
       - MYSQL_PASSWORD=42wordpress42
-      - MYSQL_ROOT_PASSWORD=42root42
-
+  
       - DB_HOST=mariadb
       - DB_PORT=3306
 

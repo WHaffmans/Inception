@@ -29,6 +29,8 @@ RUN curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli
     chmod +x wp-cli.phar && \
     mv wp-cli.phar /usr/local/bin/wp
 
+COPY ./conf/www.conf /etc/php83/php-fpm.d/www.conf
+
 RUN echo "memory_limit = 512M" >> /etc/php83/php.ini
 
 # Copy and set permissions for the install script
