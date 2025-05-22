@@ -28,7 +28,7 @@ wp core install --allow-root \
 	--admin_email=$WP_ADMIN_EMAIL \
 	--path=/var/www/html
 
-echo "wp user create --allow-root"	
+echo "wp user create --allow-root"
 wp user create --allow-root \
 	$WP_USER \
 	$WP_USER_EMAIL \
@@ -36,10 +36,29 @@ wp user create --allow-root \
 	--user_pass=$WP_USER_PASSWORD \
 	--path=/var/www/html
 
-echo "wp theme install --allow-root"	
+echo "wp theme install --allow-root"
 wp theme install --allow-root \
 	$WP_THEME \
 	--activate \
+	--path=/var/www/html
+
+wp plugin install --allow-root \
+	redis-cache \
+	--activate \
+	--path=/var/www/html
+wp config set --allow-root \
+	WP_REDIS_HOST \
+	redis \
+	--type=constant \
+	--path=/var/www/html
+
+wp config set --allow-root \
+	WP_REDIS_PORT \
+	6379 \
+	--type=constant \
+	--path=/var/www/html
+
+wp redis enable --allow-root \
 	--path=/var/www/html
 
 echo "WordPress installation completed."
