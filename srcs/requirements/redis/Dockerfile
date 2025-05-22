@@ -15,10 +15,8 @@ EXPOSE 6379
 WORKDIR /data
 
 # Set Redis to run as a non-root user (optional)
-ARG HOST_UID
-RUN addgroup -S -g $HOST_UID redis && \
-    adduser -S -u $HOST_UID redis -G redis && \
-    chown -R redis:redis /data
+
+RUN chown -R redis:redis /data
 
 USER redis
 
