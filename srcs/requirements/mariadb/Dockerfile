@@ -10,9 +10,11 @@ RUN apk add --no-cache \
 	mariadb-client && \
 	rm -rf /var/cache/apk/*
 
+ARG HOST_UID
+
 # Create a new user and group
-RUN addgroup -S mariadb && \
-	adduser -S mariadb -G mariadb
+RUN addgroup -S -g $HOST_UID mariadb && \
+	adduser -S -u $HOST_UID mariadb -G mariadb
 
 # Create the necessary directories
 RUN mkdir -p /var/run/mysqld && \

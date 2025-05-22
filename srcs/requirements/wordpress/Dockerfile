@@ -1,5 +1,7 @@
 FROM alpine:3.20
 
+ARG HOST_UID
+
 # Install WordPress and its dependencies
 RUN apk add --no-cache \
 	php83 \
@@ -19,7 +21,9 @@ RUN apk add --no-cache \
     rm -rf /var/cache/apk/*
 
 # Add a new user and group
-RUN adduser -D -g 'wordpress' wordpress
+# Create group with GID = HOST_UID, then user with UID = HOST_UID and GID = HOST_UID
+RUN addgroup -g ${HOST_UID} wordpress && \
+    adduser -D -u ${HOST_UID} -G wordpress wordpress
 
 # Set ownership of the working directory
 RUN mkdir -p /var/www/html && \
@@ -33,6 +37,8 @@ RUN curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli
 COPY ./conf/www.conf /etc/php83/php-fpm.d/www.conf
 
 RUN echo "memory_limit = 512M" >> /etc/php83/php.ini
+
+
 
 # Copy and set permissions for the install script
 COPY ./tools/install.sh /usr/local/bin/install.sh

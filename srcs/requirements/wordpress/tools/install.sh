@@ -44,4 +44,6 @@ wp theme install --allow-root \
 
 echo "WordPress installation completed."
 
+chown -R wordpress:wordpress /var/www/html
+
 exec "$@"

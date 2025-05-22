@@ -6,7 +6,7 @@
 #    By: whaffman <whaffman@student.codam.nl>         +#+                      #
 #                                                    +#+                       #
 #    Created: 2025/05/12 15:33:56 by whaffman      #+#    #+#                  #
-#    Updated: 2025/05/20 22:14:24 by whaffman      ########   odam.nl          #
+#    Updated: 2025/05/22 10:06:24 by whaffman      ########   odam.nl          #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,7 +19,9 @@ DATA_DIR = ./data
 WORDPRESS_DATA_DIR = $(DATA_DIR)/wordpress
 MARIADB_DATA_DIR = $(DATA_DIR)/mariadb
 
-DC = $(DOCKER_COMPOSE) -f $(DOCKER_COMPOSE_FILE) --env-file $(DOCKER_ENV_FILE) --project-name ""
+UID := $(shell id -u)
+
+DC = $(DOCKER_COMPOSE) -f $(DOCKER_COMPOSE_FILE) --env-file $(DOCKER_ENV_FILE) --project-name "" 
 
 .PHONY: all build up down remove
 
@@ -38,10 +40,10 @@ $(MARIADB_DATA_DIR):
 	
 build: $(WORDPRESS_DATA_DIR) $(MARIADB_DATA_DIR)
 	@echo "$(gub)Building Docker containers...$(reset)"
-	$(DC) build
+	$(DC) build --build-arg HOST_UID=$(UID)
 up:
 	@echo "$(gub)Starting Docker containers...$(reset)"
-	$(DC) up -d --build
+	$(DC) up -d
 
 down:
 	@echo "$(gub)Stopping Docker containers...$(reset)"
@@ -50,6 +52,9 @@ down:
 clean:
 	@echo "$(gub)Cleaning up Docker containers...$(reset)"
 	$(DC) down --rmi local --volumes --remove-orphans
+	@rm -rf $(DATA_DIR)
+
+	
 
 logs:
 	@echo "$(gub)Displaying logs...$(reset)"
