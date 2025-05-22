@@ -48,7 +48,7 @@ wp plugin install --allow-root \
 	--path=/var/www/html
 wp config set --allow-root \
 	WP_REDIS_HOST \
-	redis.docker-network \
+	"redis" \
 	--type=constant \
 	--path=/var/www/html
 
