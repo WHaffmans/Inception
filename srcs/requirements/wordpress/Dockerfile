@@ -14,7 +14,8 @@ RUN apk add --no-cache \
     php83-gd \
     php83-session \
     mariadb-client \
-    curl &&\
+    curl \
+    busybox-extras &&\
     rm -rf /var/cache/apk/*
 
 # Add a new user and group
@@ -44,3 +45,5 @@ RUN chmod +x /usr/local/bin/install.sh
 ENTRYPOINT ["/usr/local/bin/install.sh"]
 
 CMD ["php-fpm83", "-F"]
+HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3 \
+  CMD nc -z 127.0.0.1 9000 || exit 1

@@ -30,7 +30,7 @@ COPY ./conf/my.cnf /etc/my.cnf
 # COPY ./init.sql /usr/local/bin/init.sql
 
 # Expose the MySQL port
-EXPOSE 3306
+#EXPOSE 3306
 
 # Set the user and group to run the container
 
@@ -46,4 +46,5 @@ ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 
 # Start the MariaDB server
 CMD ["mysqld", "--datadir=/var/lib/mysql", "--user=mariadb"]
+HEALTHCHECK --interval=5s --timeout=3s --start-period=5s --retries=1 CMD mysqladmin ping -h localhost || exit 1
 
