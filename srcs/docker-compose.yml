@@ -1,6 +1,7 @@
 services:
   mariadb:
     container_name: mariadb
+    image: mariadb
     build:
       context: ./requirements/mariadb
       dockerfile: Dockerfile
@@ -13,10 +14,11 @@ services:
       - docker-network
     volumes:
       - data_mariadb:/var/lib/mysql
-    restart: always
+    restart: unless-stopped
 
   nginx:
     container_name: nginx
+    image: nginx
     build:
       context: ./requirements/nginx
       dockerfile: Dockerfile
@@ -32,10 +34,11 @@ services:
       - docker-network
     volumes:
       - data_wordpress:/var/www/html
-    restart: always
+    restart: unless-stopped
 
   wordpress:
     container_name: wordpress
+    image: wordpress
     build:
       context: ./requirements/wordpress
       dockerfile: Dockerfile
@@ -66,7 +69,7 @@ services:
       - docker-network
     volumes:
       - data_wordpress:/var/www/html
-    restart: always
+    restart: unless-stopped
 
 
 networks:

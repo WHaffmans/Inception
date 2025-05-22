@@ -6,7 +6,7 @@
 #    By: whaffman <whaffman@student.codam.nl>         +#+                      #
 #                                                    +#+                       #
 #    Created: 2025/05/12 15:33:56 by whaffman      #+#    #+#                  #
-#    Updated: 2025/05/22 10:06:24 by whaffman      ########   odam.nl          #
+#    Updated: 2025/05/22 10:25:47 by whaffman      ########   odam.nl          #
 #                                                                              #
 # **************************************************************************** #
 
@@ -52,7 +52,14 @@ down:
 clean:
 	@echo "$(gub)Cleaning up Docker containers...$(reset)"
 	$(DC) down --rmi local --volumes --remove-orphans
+	@echo "$(gub)Removing data directories...$(reset)"
 	@rm -rf $(DATA_DIR)
+	@echo "$(gub)Removing Docker networks...$(reset)"
+	@docker network prune -f
+	@echo "$(gub)Removing Docker volumes...$(reset)"
+	@docker volume prune -f
+	@echo "$(gub)Removing Docker images...$(reset)"
+	@docker rmi -f $(shell docker images -q)
 
 	
 
@@ -71,14 +78,6 @@ ps:
 	@docker images
 	@echo "$(gub)Displaying all containers...$(reset)"
 	@docker ps -a
-
-
-remove:
-	@echo "$(gub)Removing Docker containers...$(reset)"
-	@$(DC) rm -f
-	@docker volume rm -f 
-	@$(DC) network rm -f
-
 
 # Colors
 
