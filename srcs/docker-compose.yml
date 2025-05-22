@@ -81,6 +81,26 @@ services:
       - docker-network
     restart: unless-stopped
 
+  ftp:
+    container_name: ftp
+    image: ftp
+    build:
+      context: ./requirements/ftp
+      dockerfile: Dockerfile
+    depends_on:
+      - wordpress
+    environment:
+      - FTP_USER=${FTP_USER}
+      - FTP_PASS=${FTP_PASS}
+      - FTP_PORT=${FTP_PORT}
+    networks:
+      - docker-network
+    ports:
+      - '21:21'
+      - '30000-30009:30000-30009'
+    volumes:
+      - data_wordpress:/var/www/html
+    restart: unless-stopped
 
 networks:
   docker-network:
@@ -93,12 +113,12 @@ volumes:
     driver: local
     driver_opts:
       type: none
-      device: ../data/mariadb
+      device: /home/whaffman/data/mariadb
       o: bind
   data_wordpress:
     name: data_wordpress
     driver: local
     driver_opts:
       type: none
-      device: ../data/wordpress
+      device: /home/whaffman/data/wordpress
       o: bind

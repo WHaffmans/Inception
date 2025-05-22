@@ -6,11 +6,6 @@ RUN apk add --no-cache \
 	redis && \
 	rm -rf /var/cache/apk/*
 
-ARG HOST_UID
-
-# Expose the default Redis port
-EXPOSE 6379
-
 # Set the working directory
 WORKDIR /data
 

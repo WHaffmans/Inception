@@ -6,7 +6,7 @@
 #    By: whaffman <whaffman@student.codam.nl>         +#+                      #
 #                                                    +#+                       #
 #    Created: 2025/05/12 15:33:56 by whaffman      #+#    #+#                  #
-#    Updated: 2025/05/22 10:25:47 by whaffman      ########   odam.nl          #
+#    Updated: 2025/05/22 16:23:30 by whaffman      ########   odam.nl          #
 #                                                                              #
 # **************************************************************************** #
 
@@ -15,13 +15,13 @@ DOCKER_COMPOSE = docker compose
 DOCKER_COMPOSE_FILE = ./srcs/docker-compose.yml
 DOCKER_ENV_FILE = ./srcs/.env
 
-DATA_DIR = ./data
+DATA_DIR = /home/whaffman/data
 WORDPRESS_DATA_DIR = $(DATA_DIR)/wordpress
 MARIADB_DATA_DIR = $(DATA_DIR)/mariadb
 
 UID := $(shell id -u)
 
-DC = $(DOCKER_COMPOSE) -f $(DOCKER_COMPOSE_FILE) --env-file $(DOCKER_ENV_FILE) --project-name "" 
+DC = $(DOCKER_COMPOSE) -f $(DOCKER_COMPOSE_FILE) --env-file $(DOCKER_ENV_FILE) --project-name ""
 
 .PHONY: all build up down remove
 
@@ -36,8 +36,8 @@ $(MARIADB_DATA_DIR):
 	@echo "$(gub)Creating MariaDB data directory...$(reset)"
 	@mkdir -p $(MARIADB_DATA_DIR)
 	@chmod 777 $(MARIADB_DATA_DIR)
-	
-	
+
+
 build: $(WORDPRESS_DATA_DIR) $(MARIADB_DATA_DIR)
 	@echo "$(gub)Building Docker containers...$(reset)"
 	$(DC) build --build-arg HOST_UID=$(UID)
@@ -61,7 +61,7 @@ clean:
 	@echo "$(gub)Removing Docker images...$(reset)"
 	@docker rmi -f $(shell docker images -q)
 
-	
+
 
 logs:
 	@echo "$(gub)Displaying logs...$(reset)"
