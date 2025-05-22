@@ -10,7 +10,7 @@ if [ "$1" = 'mysqld' ]; then
 		echo "Database initialized."
 
 		# Start MariaDB temporarily to set up initial configuration
-		mysqld --user=mysql --skip-networking &
+		mysqld --user=mariadb --skip-networking &
 		pid="$!"
 
 		# Wait for MariaDB to start

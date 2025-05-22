@@ -19,7 +19,8 @@ RUN addgroup -S -g $HOST_UID mariadb && \
 # Create the necessary directories
 RUN mkdir -p /var/run/mysqld && \
 	chown -R mariadb:mariadb /var/run/mysqld && \
-	chown -R mariadb:mariadb /var/lib/mysql
+	chown -R mariadb:mariadb /var/lib/mysql && \
+	chmod -R 750 /var/lib/mysql
 
 # Copy the entrypoint script and configuration files
 # and set the necessary permissions

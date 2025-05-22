@@ -71,6 +71,16 @@ services:
       - data_wordpress:/var/www/html
     restart: unless-stopped
 
+  redis:
+    container_name: redis
+    image: redis
+    build:
+      context: ./requirements/redis
+      dockerfile: Dockerfile
+    networks:
+      - docker-network
+    restart: unless-stopped
+
 
 networks:
   docker-network:
