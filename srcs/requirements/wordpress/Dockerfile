@@ -15,6 +15,7 @@ RUN apk add --no-cache \
     php83-zip \
     php83-gd \
     php83-session \
+    php83-tokenizer \
     mariadb-client \
     curl \
     busybox-extras &&\
