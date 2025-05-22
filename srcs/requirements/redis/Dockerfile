@@ -3,8 +3,7 @@ FROM alpine:3.20
 # Install Redis and its dependencies
 
 RUN apk add --no-cache \
-	redis \
-	redis-tools && \
+	redis && \
 	rm -rf /var/cache/apk/*
 
 ARG HOST_UID
