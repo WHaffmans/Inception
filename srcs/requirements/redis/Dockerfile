@@ -17,3 +17,5 @@ USER redis
 
 # Start Redis server
 CMD ["redis-server", "--protected-mode", "no"]
+HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3 \
+  CMD redis-cli ping || exit 1

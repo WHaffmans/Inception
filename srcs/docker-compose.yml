@@ -18,6 +18,7 @@ services:
       - data_mariadb:/var/lib/mysql
     restart: unless-stopped
 
+
   nginx:
     container_name: nginx
     build:
@@ -26,17 +27,24 @@ services:
       args:
         DOMAIN_NAME: ${DOMAIN_NAME}
     depends_on:
-      - wordpress
+      wordpress:
+        condition: service_healthy
+      mailhog:
+        condition: service_healthy
+      adminer:
+        condition: service_healthy
     environment:
       - DOMAIN_NAME=${DOMAIN_NAME}
     ports:
       - '443:443'
       - '8443:8443'
+      - '8080:8080'
     networks:
       - docker-network
     volumes:
       - data_wordpress:/var/www/html
     restart: unless-stopped
+
 
   wordpress:
     container_name: wordpress
@@ -46,7 +54,12 @@ services:
       args:
         HOST_UID: ${HOST_UID:-1000}
     depends_on:
-      - mariadb
+      mariadb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mailhog:
+        condition: service_healthy
     environment:
       - DOMAIN_NAME=${DOMAIN_NAME}
 
@@ -91,7 +104,8 @@ services:
       args:
         HOST_UID: ${HOST_UID:-1000}
     depends_on:
-      - wordpress
+      wordpress:
+        condition: service_healthy
     environment:
       - FTP_USER=${FTP_USER}
       - FTP_PASS=${FTP_PASS}
@@ -112,7 +126,8 @@ services:
       context: ./requirements/adminer
       dockerfile: Dockerfile
     depends_on:
-      - mariadb
+      mariadb:
+        condition: service_healthy
     environment:
       - ADMINER_DEFAULT_SERVER=mariadb
     networks:
@@ -130,7 +145,16 @@ services:
     environment:
       - HOST_UID=${HOST_UID:-1000}=value
 
-    
+  static-site:
+    container_name: static-site
+    build:
+      context: ./requirements/static-site
+      dockerfile: Dockerfile
+    environment:
+      - DOMAIN_NAME=${DOMAIN_NAME}
+    networks:
+      - docker-network
+    restart: unless-stopped
 
 networks:
   docker-network:

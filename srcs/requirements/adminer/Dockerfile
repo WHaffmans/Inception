@@ -10,6 +10,7 @@ RUN apk add --no-cache \
 	php83-session \
 	php83-json \
 	mariadb-client \
+	netcat-openbsd \
 	curl && \
 	rm -rf /var/cache/apk/*
 
@@ -22,7 +23,7 @@ RUN mkdir -p /var/www/html && \
 
 COPY ./conf/www.conf /etc/php83/php-fpm.d/www.conf
 
-EXPOSE 9000
-
 CMD ["php-fpm83", "-F"]
+HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=3 \
+  CMD nc -z 127.0.0.1 9000 || exit 1
 

@@ -6,7 +6,7 @@ if [ -f /var/www/html/wp-config.php ]; then
 	exec "$@"
 fi
 echo "Installing WordPress..."
-sleep 10
+
 echo "wp core download --allow-root --path=/var/www/html"
 wp core download --allow-root --path=/var/www/html
 

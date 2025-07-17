@@ -3,6 +3,7 @@ FROM alpine:3.21 AS builder
 RUN apk add --no-cache \
     go \
     git \
+    netcat-openbsd \
     && rm -rf /var/cache/apk/*
 
 ENV GOROOT /usr/lib/go
@@ -26,4 +27,4 @@ COPY --from=builder /go/bin/MailHog /usr/local/bin/MailHog
 CMD ["MailHog"]
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD curl --silent --fail http://localhost:8025/ || exit 1
+    CMD nc -z localhost 8025 || exit 1
