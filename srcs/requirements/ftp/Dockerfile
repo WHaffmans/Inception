@@ -1,6 +1,6 @@
 FROM alpine:3.20
 
-# Accept build argument for host user ID
+
 ARG HOST_UID=1000
 
 RUN apk add --no-cache \

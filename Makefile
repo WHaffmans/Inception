@@ -66,8 +66,6 @@ clean:
 	@echo "$(gub)Removing Docker images...$(reset)"
 	@docker rmi -f $(shell docker images -q)
 
-
-
 logs:
 	@echo "$(gub)Displaying logs...$(reset)"
 	@$(DC) logs

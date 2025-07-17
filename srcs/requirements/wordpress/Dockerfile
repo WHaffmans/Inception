@@ -37,17 +37,11 @@ RUN curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli
 
 COPY ./conf/www.conf /etc/php83/php-fpm.d/www.conf
 
-RUN echo "memory_limit = 512M" >> /etc/php83/php.ini
+RUN echo "memory_limit = 512M" >> /etc/php83/php.ini && \
+    echo 'sendmail_path = "/usr/sbin/sendmail -S mailhog:1025"' >> /etc/php83/php.ini
 
-
-
-# Copy and set permissions for the install script
 COPY ./tools/install.sh /usr/local/bin/install.sh
 RUN chmod +x /usr/local/bin/install.sh
-
-
-# Switch to the new user
-
 
 ENTRYPOINT ["/usr/local/bin/install.sh"]
 
