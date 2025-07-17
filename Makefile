@@ -27,12 +27,17 @@ DC = $(DOCKER_COMPOSE) -f $(DOCKER_COMPOSE_FILE) --env-file $(DOCKER_ENV_FILE) -
 
 all: build up
 
-$(WORDPRESS_DATA_DIR):
+$(DATA_DIR):
+	@echo "$(gub)Creating data directory...$(reset)"
+	@mkdir -p $(DATA_DIR)
+	@chmod 777 $(DATA_DIR)
+
+$(WORDPRESS_DATA_DIR): $(DATA_DIR)
 	@echo "$(gub)Creating WordPress data directory...$(reset)"
 	@mkdir -p $(WORDPRESS_DATA_DIR)
 	@chmod 777 $(WORDPRESS_DATA_DIR)
 
-$(MARIADB_DATA_DIR):
+$(MARIADB_DATA_DIR): $(DATA_DIR)
 	@echo "$(gub)Creating MariaDB data directory...$(reset)"
 	@mkdir -p $(MARIADB_DATA_DIR)
 	@chmod 777 $(MARIADB_DATA_DIR)
@@ -41,7 +46,7 @@ $(MARIADB_DATA_DIR):
 build: $(WORDPRESS_DATA_DIR) $(MARIADB_DATA_DIR)
 	@echo "$(gub)Building Docker containers...$(reset)"
 	$(DC) build --build-arg HOST_UID=$(UID)
-up:
+up: $(WORDPRESS_DATA_DIR) $(MARIADB_DATA_DIR)
 	@echo "$(gub)Starting Docker containers...$(reset)"
 	$(DC) up -d
 
