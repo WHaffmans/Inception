@@ -11,8 +11,6 @@ ENV GOPATH /go
 ENV PATH /go/bin:$PATH
 
 RUN mkdir -p ${GOPATH}/src ${GOPATH}/bin
-ENV GOTOOLCHAIN=auto
-
 
 RUN go install github.com/mailhog/MailHog@latest
 
