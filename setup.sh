@@ -13,3 +13,10 @@ for SUBDOMAIN in "${SUBDOMAINS[@]}"; do
         echo "$SUBDOMAIN already exists in $HOSTS_FILE"
     fi
 done
+
+if [ ! -d "/home/whaffman" ]; then
+    sudo mkdir -p /home/whaffman
+    echo "Created /home/whaffman"
+fi
+sudo chmod 777 /home/whaffman
+echo "Granted read/write permissions to everyone for /home/whaffman"
